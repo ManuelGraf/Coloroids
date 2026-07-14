@@ -203,7 +203,7 @@ export default function App() {
 
             <div className="text-center pt-2 flex items-center justify-between border-t border-zinc-900 text-[10px] text-zinc-600">
               <span>Original Concept: <strong className="text-zinc-500">Cosmic Flow</strong></span>
-              <a href="https://remix.run" target="_blank" rel="noreferrer" className="hover:text-zinc-400 underline">
+              <a href="https://aistudio.google.com/apps/bundled/cosmic_flow?showPreview=true&showAssistant=true" target="_blank" rel="noreferrer" className="hover:text-zinc-400 underline">
                 Remix Backlink
               </a>
             </div>
