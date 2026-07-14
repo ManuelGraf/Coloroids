@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Lock the page so mobile browsers don't scroll / rubber-band the game.
+   Modals keep their own overflow-y-auto and scroll normally. */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #000;
+}
+
+/* The WebGL surface must own touch gestures itself. Without this the browser
+   interprets a drag as a scroll, cancels the pointer stream (so particles stop
+   following the finger) and offsets the pointer coordinates. */
+canvas {
+  touch-action: none;
+}
+
+/* --- Slow-motion cue (black hole warp) --- */
+.slowmo-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+}
+
+/* Blue/violet vignette that swells from the edges. Duration matches
+   SLOW_DURATION_MS (2600ms) in the store. */
+.slowmo-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(40, 70, 200, 0) 42%,
+    rgba(50, 80, 210, 0.28) 78%,
+    rgba(120, 60, 210, 0.5) 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: slowmo-fade 2600ms ease-out forwards;
+}
+
+.slowmo-text {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: ui-monospace, "JetBrains Mono", "Courier New", monospace;
+  font-weight: 800;
+  font-size: clamp(26px, 7vw, 68px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #d7e4ff;
+  text-shadow: 0 0 22px rgba(130, 170, 255, 0.9), 0 0 46px rgba(90, 70, 230, 0.6);
+  opacity: 0;
+  animation: slowmo-text 2600ms ease-out forwards;
+}
+
+@keyframes slowmo-fade {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  68% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes slowmo-text {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.82); letter-spacing: 0.5em; }
+  16% { opacity: 1; transform: translate(-50%, -50%) scale(1); letter-spacing: 0.28em; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.06); }
+}
