@@ -1,6 +1,6 @@
-# Coleroides
+# Coloroides
 
-*(Cosmic Flow Remix)*
+_(Cosmic Flow Remix)_
 
 A single-player, browser-based cosmic painting game. Deep-space sectors have lost
 their light and the asteroids drifting through them are cold, grey husks. Stream
@@ -75,8 +75,3 @@ including a subfolder of an existing web space. No backend required.
 ```bash
 npx vite build  # outputs the static site to dist/
 ```
-
-Then upload the **contents of `dist/`** (`index.html` + the `assets/` folder).
-Asset paths are relative (`base: './'` in `vite.config.ts`), so it works from a
-subfolder — just open it **with a trailing slash**, e.g.
-`https://example.com/coleroides/`.
