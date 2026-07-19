@@ -1,4 +1,4 @@
-# Coloroides
+# Coloroids
 
 _(Cosmic Flow Remix)_
 

@@ -114,7 +114,7 @@ export default function App() {
             <div className="text-center">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-emerald-400">Remix Edition</span>
               <h1 className="text-4xl md:text-5xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-indigo-400 to-emerald-400 mt-1">
-                Coloroides
+                Coloroids
               </h1>
               <p className="text-xs text-zinc-500 mt-1 font-mono uppercase tracking-widest">
                 Cosmic Flow Remix
@@ -283,7 +283,7 @@ export default function App() {
           <div className="flex items-start justify-between w-full">
             <div className="space-y-1">
               <h1 className="text-xl font-extrabold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-indigo-400">
-                Coloroides <span className="text-xs text-zinc-500 font-normal ml-1 font-mono">(Cosmic Flow Remix)</span>
+                Coloroids <span className="text-xs text-zinc-500 font-normal ml-1 font-mono">(Cosmic Flow Remix)</span>
               </h1>
               <div className="flex items-center gap-1.5 text-xs text-zinc-400">
                 <span className="font-medium text-teal-300">Move mouse or touch</span> to stream color particles
@@ -343,7 +343,7 @@ export default function App() {
 
             {/* Quick stats / branding */}
             <div className="text-right text-[10px] text-zinc-600 font-mono">
-              COLOROIDES V1.1 • SINGLE PLAYER MODE
+              COLOROIDS V1.1 • SINGLE PLAYER MODE
             </div>
           </div>
 
