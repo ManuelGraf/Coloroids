@@ -4,7 +4,7 @@
 */
 
 import { create } from 'zustand';
-import { playSlowMo } from '../utils/audio';
+import { playBlackHole, playCharge, playPowerUp, startMusic, stopMusic } from '../utils/audio';
 
 export type Vector3 = { x: number; y: number; z: number };
 
@@ -266,6 +266,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       forceFields: initialAsteroids,
       powerUps: initialPowerUps
     });
+
+    // Kick off the looping background music (we're inside the Launch/Try-Again
+    // click gesture, so playback is allowed).
+    startMusic();
   },
 
   applyLocalColoring: (targetId, amount, hitterColor) => {
@@ -282,7 +286,10 @@ export const useGameStore = create<GameState>((set, get) => ({
       const currentHealth = field.health || 0;
       const maxHealth = field.maxHealth || 100;
       const newHealth = Math.min(maxHealth, currentHealth + amount);
-      
+
+      // Charging grain — pitch climbs as the asteroid fills. Self-throttled.
+      playCharge(newHealth / maxHealth);
+
       let newColor = field.color;
       if (hitterColor) {
         newColor = lerpColor(field.color, hitterColor, 0.08);
@@ -344,7 +351,9 @@ export const useGameStore = create<GameState>((set, get) => ({
         .slice(0, 10); // Keep top 10
       
       localStorage.setItem('coloroids_leaderboard', JSON.stringify(newLeaderboard));
-      
+
+      stopMusic();
+
       set({
         gameMode: 'gameover',
         gameTimer: 0,
@@ -411,6 +420,8 @@ export const useGameStore = create<GameState>((set, get) => ({
             state.onExplode(pu.position, pu.color);
           }
 
+          playPowerUp();
+
           if (pu.type === 'radius_boost') {
             radiusBoostUntil = Date.now() + 15000; // 15 seconds
           } else if (pu.type === 'intensity_boost') {
@@ -466,7 +477,7 @@ export const useGameStore = create<GameState>((set, get) => ({
 
       // A black hole warps time: trigger slow-mo + its audio cue.
       slowMoUntil = Date.now() + SLOW_DURATION_MS;
-      playSlowMo();
+      playBlackHole();
     }
 
     set({

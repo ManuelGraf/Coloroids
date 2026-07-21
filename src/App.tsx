@@ -6,8 +6,8 @@
 import React, { useEffect, useState } from 'react';
 import { CosmicCanvas } from './components/CosmicCanvas';
 import { useGameStore } from './store/useGameStore';
-import { initAudio } from './utils/audio';
-import { Play, Trophy, Timer, RotateCcw, Sparkles, ArrowRight, Star } from 'lucide-react';
+import { initAudio, toggleMute, isMuted } from './utils/audio';
+import { Play, Trophy, Timer, RotateCcw, Sparkles, ArrowRight, Star, Volume2, VolumeX } from 'lucide-react';
 
 function hslToHex(h: number, s: number, l: number): string {
   l /= 100;
@@ -38,6 +38,7 @@ export default function App() {
   const [inputName, setInputName] = useState(
     typeof window !== 'undefined' ? localStorage.getItem('coloroids_player_name') || '' : ''
   );
+  const [muted, setMuted] = useState(isMuted());
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -290,20 +291,32 @@ export default function App() {
               </div>
             </div>
 
-            {/* Timer and Score HUD block */}
-            <div className="flex items-center gap-6 bg-zinc-950/70 border border-zinc-800/80 backdrop-blur-md px-6 py-3 rounded-2xl pointer-events-auto shadow-2xl">
-              <div className="flex items-center gap-2">
-                <Timer size={16} className="text-teal-400 animate-pulse" />
-                <span className="font-mono font-extrabold text-xl text-white tracking-widest w-16">
-                  {formatTime(gameTimer)}
-                </span>
-              </div>
-              <div className="h-6 w-px bg-zinc-800" />
-              <div className="flex flex-col">
-                <span className="text-[10px] uppercase font-mono tracking-widest text-zinc-500 font-bold">Colored</span>
-                <span className="font-mono text-2xl font-black text-emerald-400 leading-none">
-                  {score}
-                </span>
+            {/* Timer, Score & audio controls HUD block */}
+            <div className="flex items-center gap-3 pointer-events-auto">
+              <button
+                type="button"
+                onClick={() => setMuted(toggleMute())}
+                aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+                title={muted ? 'Unmute sound' : 'Mute sound'}
+                className="p-3 bg-zinc-950/70 border border-zinc-800/80 backdrop-blur-md rounded-2xl text-zinc-400 hover:text-white hover:border-zinc-700 transition-colors shadow-2xl cursor-pointer"
+              >
+                {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+              </button>
+
+              <div className="flex items-center gap-6 bg-zinc-950/70 border border-zinc-800/80 backdrop-blur-md px-6 py-3 rounded-2xl shadow-2xl">
+                <div className="flex items-center gap-2">
+                  <Timer size={16} className="text-teal-400 animate-pulse" />
+                  <span className="font-mono font-extrabold text-xl text-white tracking-widest w-16">
+                    {formatTime(gameTimer)}
+                  </span>
+                </div>
+                <div className="h-6 w-px bg-zinc-800" />
+                <div className="flex flex-col">
+                  <span className="text-[10px] uppercase font-mono tracking-widest text-zinc-500 font-bold">Colored</span>
+                  <span className="font-mono text-2xl font-black text-emerald-400 leading-none">
+                    {score}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
